@@ -11,6 +11,7 @@ var cardinal_direction: Vector2 = Vector2.DOWN
 
 
 func _ready() -> void:
+	GlobalPlayerManage.player = self
 	state_machine.Initialize(self)
 	pass  # Replace with function body.
 
@@ -29,7 +30,6 @@ func SetDirection() -> bool:
 		return false
 	# 加这个cardinal——direction的目的是尊重玩家最开始的方向键位，斜着走的时候用的
 	var direction_id: int = int(round((direction + cardinal_direction * 0.1).angle() / TAU * DIR_4.size()))
-	print(direction_id)
 	var new_dir = DIR_4[direction_id]
 	if new_dir == cardinal_direction:
 		return false

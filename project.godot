@@ -23,6 +23,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GlobalLevelManage="*uid://rr4hmhrf4axo"
+GlobalPlayerManage="*uid://cahygb031i3lk"
 
 [display]
 

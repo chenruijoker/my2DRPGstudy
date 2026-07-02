@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bx3ye3mc5h84j" path="res://Player/player.tscn" id="1_rupst"]
 [ext_resource type="PackedScene" uid="uid://be74skdakgj2w" path="res://TileMaps/grass.tscn" id="2_wt17y"]
 [ext_resource type="PackedScene" uid="uid://dae36tud53g7e" path="res://Props/Plants/plant.tscn" id="3_m8u5f"]
+[ext_resource type="PackedScene" uid="uid://bbvwgc1np068x" path="res://Enemies/Slime/slime.tscn" id="4_is3ju"]
 
 [node name="playground" type="Node2D" unique_id=476049024]
 y_sort_enabled = true
@@ -27,3 +28,6 @@ position = Vector2(118, 334)
 
 [node name="Plant5" parent="." unique_id=684317483 instance=ExtResource("3_m8u5f")]
 position = Vector2(54, 217)
+
+[node name="Slime" parent="." unique_id=2085836749 instance=ExtResource("4_is3ju")]
+position = Vector2(197, 50)
