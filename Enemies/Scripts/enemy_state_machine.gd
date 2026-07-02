@@ -12,8 +12,13 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	change_state(current_state.process(delta))
 	pass
+
+
+func _physics_process(delta: float) -> void:
+	change_state(current_state.physics(delta))
 
 
 func change_state(new_state: EnemyState) -> void:
@@ -30,14 +35,13 @@ func change_state(new_state: EnemyState) -> void:
 func initialize(_enemy: Enemy) -> void:
 	states = []
 	for c in get_children():
-		if c is State:
+		if c is EnemyState:
 			states.append(c)
 
 	for s in states:
 		s.enemy = _enemy
 		s.state_machine = self
 		s.init()
-
 	if states.size() > 0:
 		change_state(states[0])
 		process_mode = Node.PROCESS_MODE_INHERIT

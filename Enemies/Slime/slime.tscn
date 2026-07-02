@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://7a0utuc7ahgp" path="res://Enemies/Scripts/enemy.gd" id="1_t8cwk"]
 [ext_resource type="Texture2D" uid="uid://bpcuxuj2ryct7" path="res://Player/Sprites/Shadow.png" id="2_wwfkb"]
 [ext_resource type="Script" uid="uid://x8kfu48d026r" path="res://Enemies/Scripts/enemy_state_machine.gd" id="4_oij8y"]
+[ext_resource type="Script" uid="uid://y3vqjykc5lu6" path="res://Enemies/Scripts/enemy_state_idle.gd" id="5_q0lue"]
+[ext_resource type="Script" uid="uid://bw22i511usyiu" path="res://Enemies/Scripts/enemy_state_wander.gd" id="6_pg00x"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wwfkb"]
 radius = 5.0
@@ -249,3 +251,12 @@ autoplay = &"idle_down"
 [node name="EnemyStateMachine" type="Node" parent="." unique_id=2101883574]
 script = ExtResource("4_oij8y")
 metadata/_custom_type_script = "uid://x8kfu48d026r"
+
+[node name="Idle" type="Node" parent="EnemyStateMachine" unique_id=481593955 node_paths=PackedStringArray("after_idle_state")]
+script = ExtResource("5_q0lue")
+after_idle_state = NodePath("../Wander")
+
+[node name="Wander" type="Node" parent="EnemyStateMachine" unique_id=946082460 node_paths=PackedStringArray("next_state")]
+script = ExtResource("6_pg00x")
+state_duration_duration = 0.7
+next_state = NodePath("../Idle")
