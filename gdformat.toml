@@ -1,0 +1,4 @@
+max_blank_lines = 1
+blank_lines_between_functions = 1
+blank_lines_between_classes = 1
+line_length = 300
