@@ -1,7 +1,8 @@
 class_name Enemy extends CharacterBody2D
 
-signal enemyDirectionChanged(new_dir: Vector2)
-signal enemyDamaged
+#signal enemyDirectionChanged(new_dir: Vector2)
+signal enemy_damaged
+signal enemy_destroy
 
 @export var hp: int = 3
 
@@ -19,6 +20,7 @@ var is_invincible: bool = false
 func _ready() -> void:
 	enemy_state_machine.initialize(self)
 	player = GlobalPlayerManage.player
+	$HitBox.Damaged.connect(_take_damage)
 	pass  # Replace with function body.
 
 
@@ -56,3 +58,13 @@ func animation_direction() -> String:
 func update_animation(state: String) -> void:
 	animation_player.play(state + "_" + animation_direction())
 	pass
+
+
+func _take_damage(_damage: int) -> void:
+	if is_invincible == true:
+		return
+	hp -= _damage
+	if hp > 0:
+		enemy_damaged.emit()
+	else:
+		enemy_destroy.emit()
