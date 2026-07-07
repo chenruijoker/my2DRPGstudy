@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://f47gnqou2it1"]
+
+[ext_resource type="Script" uid="uid://d2worob6e43k8" path="res://GUI/player_hub/heart_gui.gd" id="1_p3q1l"]
+[ext_resource type="Texture2D" uid="uid://q3102e2e8k18" path="res://GUI/player_hub/gui-health.png" id="1_ynhk0"]
+
+[node name="Heart" type="Control" unique_id=937800406]
+custom_minimum_size = Vector2(9, 9)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_p3q1l")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1515560274]
+texture = ExtResource("1_ynhk0")
+centered = false
+hframes = 7
+vframes = 2

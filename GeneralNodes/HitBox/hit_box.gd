@@ -3,9 +3,8 @@ class_name HitBox extends Area2D
 signal Damaged(damage: int)
 
 
-func TakeDamage(damage: int) -> void:
-	prints("TakeDamage:", damage)
-	Damaged.emit(damage)
+func TakeDamage(hurt_box: HurtBox) -> void:
+	Damaged.emit(hurt_box)
 	pass
 
 

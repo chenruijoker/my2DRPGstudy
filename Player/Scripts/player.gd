@@ -1,18 +1,27 @@
 class_name Player extends CharacterBody2D
 
 #signal DirectionChanged(new_direction: Vector2)
+signal player_damage(hurt_box: HurtBox)
+
 const DIR_4 = [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]
 var direction: Vector2 = Vector2.ZERO
 var cardinal_direction: Vector2 = Vector2.DOWN
-
+var is_invincible: bool = false
+var hp: int = 6
+var max_hp = 6
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var state_machine: PlayerStateMachine = $StateMachine
+@onready var hit_box: HitBox = $HitBox
+
+@onready var effect_animation: AnimationPlayer = $EffectAnimation
 
 
 func _ready() -> void:
 	GlobalPlayerManage.player = self
 	state_machine.Initialize(self)
+	hit_box.Damaged.connect(take_damage)
+	update_hp(99)
 	pass  # Replace with function body.
 
 
@@ -33,10 +42,6 @@ func SetDirection() -> bool:
 	var new_dir = DIR_4[direction_id]
 	if new_dir == cardinal_direction:
 		return false
-	#if direction.y == 0:
-	#new_dir = Vector2.LEFT if direction.x < 0 else Vector2.RIGHT
-	#elif direction.x == 0:
-	#new_dir = Vector2.UP if direction.y < 0 else Vector2.DOWN
 	cardinal_direction = new_dir
 	#DirectionChanged.emit(new_dir)
 	sprite_2d.scale.x = -1 if cardinal_direction == Vector2.LEFT else 1
@@ -45,6 +50,32 @@ func SetDirection() -> bool:
 
 func UpdateAnimation(state: String) -> void:
 	animation_player.play(state + "_" + AnimationDirection())
+	pass
+
+
+func take_damage(hurt_box: HurtBox) -> void:
+	if is_invincible == true:
+		return
+	update_hp(-hurt_box.damage)
+	player_damage.emit(hurt_box)
+	if hp < 1:
+		update_hp(99)
+
+	pass
+
+
+func update_hp(delta: int) -> void:
+	hp = clamp(hp + delta, 0, max_hp)
+	PlayerHub.update_hp(hp, max_hp)
+	pass
+
+
+func set_invincible(duration: float) -> void:
+	is_invincible = true
+	hit_box.monitoring = false
+	await get_tree().create_timer(duration).timeout
+	is_invincible = false
+	hit_box.monitoring = true
 	pass
 
 

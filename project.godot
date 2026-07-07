@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+PlayerHub="*uid://nf8joe3qge7t"
 GlobalLevelManage="*uid://rr4hmhrf4axo"
 GlobalPlayerManage="*uid://cahygb031i3lk"
 

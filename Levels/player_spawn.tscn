@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bog0j1r5y56kg"]
+
+[ext_resource type="Script" uid="uid://bter1ws3cfpyp" path="res://Levels/script/player_spawn.gd" id="1_lyuil"]
+[ext_resource type="Texture2D" uid="uid://c273j07yi4dq3" path="res://Player/Sprites/PlayerSprite02.png" id="1_y6scc"]
+
+[node name="PlayerSpawn" type="Node2D" unique_id=2043894120]
+script = ExtResource("1_lyuil")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=934452596]
+modulate = Color(0.1882353, 0.7137255, 0, 0.8235294)
+position = Vector2(0, -20)
+texture = ExtResource("1_y6scc")
+hframes = 16
+vframes = 3

@@ -18,8 +18,7 @@ func init() -> void:
 
 func enter() -> void:
 	_timer = randi_range(state_cycles_min, state_cycles_max) * state_duration_duration
-	var rand = randi_range(0, 3)
-	_direction = enemy.DIR_4[rand]
+	_direction = enemy.DIR_4.pick_random()
 	enemy.velocity = _direction * wander_speed
 	enemy.set_direction(_direction)
 	enemy.update_animation(anim_name)

@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://c7rpq7wqeiyrv" path="res://Enemies/Slime/Slime.png" id="1_byu67"]
 [ext_resource type="Script" uid="uid://7a0utuc7ahgp" path="res://Enemies/Scripts/enemy.gd" id="1_t8cwk"]
 [ext_resource type="Texture2D" uid="uid://bpcuxuj2ryct7" path="res://Player/Sprites/Shadow.png" id="2_wwfkb"]
+[ext_resource type="Script" uid="uid://ccsv4uk6okpga" path="res://GeneralNodes/HurtBox/hurt_box.gd" id="3_843tw"]
 [ext_resource type="Script" uid="uid://x8kfu48d026r" path="res://Enemies/Scripts/enemy_state_machine.gd" id="4_oij8y"]
 [ext_resource type="AudioStream" uid="uid://dxqngqq0scwlq" path="res://Enemies/Slime/hit_01.wav" id="5_n8fnr"]
 [ext_resource type="Script" uid="uid://y3vqjykc5lu6" path="res://Enemies/Scripts/enemy_state_idle.gd" id="5_q0lue"]
@@ -719,11 +720,24 @@ collision_mask = 16
 script = ExtResource("1_t8cwk")
 
 [node name="HitBox" parent="." unique_id=1299268839 instance=ExtResource("7_jlwhn")]
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=262461290]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_jlwhn")
 debug_color = Color(0.87889314, 0.28533345, 0.4843127, 0.41960785)
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1278428179]
+collision_layer = 256
+collision_mask = 2
+monitorable = false
+script = ExtResource("3_843tw")
+metadata/_custom_type_script = "uid://ccsv4uk6okpga"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="HurtBox" unique_id=1414868230]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_jlwhn")
+debug_color = Color(0.5962316, 0.8784314, 0.28627446, 0.41960785)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=259239753]
 position = Vector2(0, 3)

@@ -1,8 +1,8 @@
 class_name Enemy extends CharacterBody2D
 
 #signal enemyDirectionChanged(new_dir: Vector2)
-signal enemy_damaged
-signal enemy_destroy
+signal enemy_damaged(hurt_box: HurtBox)
+signal enemy_destroy(hurt_box: HurtBox)
 
 @export var hp: int = 3
 
@@ -60,11 +60,11 @@ func update_animation(state: String) -> void:
 	pass
 
 
-func _take_damage(_damage: int) -> void:
+func _take_damage(hurt_box: HurtBox) -> void:
 	if is_invincible == true:
 		return
-	hp -= _damage
+	hp -= hurt_box.damage
 	if hp > 0:
-		enemy_damaged.emit()
+		enemy_damaged.emit(hurt_box)
 	else:
-		enemy_destroy.emit()
+		enemy_destroy.emit(hurt_box)

@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://nf8joe3qge7t"]
+
+[ext_resource type="Texture2D" uid="uid://q3102e2e8k18" path="res://GUI/player_hub/gui-health.png" id="1_decac"]
+[ext_resource type="PackedScene" uid="uid://f47gnqou2it1" path="res://GUI/player_hub/heart_gui.tscn" id="1_gjyab"]
+[ext_resource type="Script" uid="uid://c285wuumtiv3h" path="res://GUI/player_hub/player_hub.gd" id="1_iy6n5"]
+
+[node name="PlayHub" type="CanvasLayer" unique_id=691847364]
+script = ExtResource("1_iy6n5")
+
+[node name="Control" type="Control" parent="." unique_id=208879098]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HFlowContainer" type="HFlowContainer" parent="." unique_id=901541137]
+offset_left = 27.0
+offset_top = 21.0
+offset_right = 157.0
+offset_bottom = 61.0
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 2
+
+[node name="Heart" parent="HFlowContainer" unique_id=937800406 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart2" parent="HFlowContainer" unique_id=736135095 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart3" parent="HFlowContainer" unique_id=1581596568 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart4" parent="HFlowContainer" unique_id=399050078 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart5" parent="HFlowContainer" unique_id=1091942850 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart6" parent="HFlowContainer" unique_id=100592952 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart7" parent="HFlowContainer" unique_id=1293974718 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart8" parent="HFlowContainer" unique_id=1056656048 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart9" parent="HFlowContainer" unique_id=1421287466 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart10" parent="HFlowContainer" unique_id=1153570776 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart11" parent="HFlowContainer" unique_id=985198685 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart12" parent="HFlowContainer" unique_id=41828307 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart13" parent="HFlowContainer" unique_id=2114899559 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart14" parent="HFlowContainer" unique_id=1427669712 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart15" parent="HFlowContainer" unique_id=426571772 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart16" parent="HFlowContainer" unique_id=581301682 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart17" parent="HFlowContainer" unique_id=798760005 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart18" parent="HFlowContainer" unique_id=1337159947 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart19" parent="HFlowContainer" unique_id=278556208 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Heart20" parent="HFlowContainer" unique_id=2053852809 instance=ExtResource("1_gjyab")]
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=852768657]
+position = Vector2(45, 11)
+texture = ExtResource("1_decac")
+region_enabled = true
+region_rect = Rect2(30, 0, 32, 8)

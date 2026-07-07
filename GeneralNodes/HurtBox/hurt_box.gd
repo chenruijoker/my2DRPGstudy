@@ -5,7 +5,7 @@ class_name HurtBox extends Area2D
 
 func AreaEntered(a: Area2D) -> void:
 	if a is HitBox:
-		a.TakeDamage(damage)
+		a.TakeDamage(self)
 	pass
 
 
