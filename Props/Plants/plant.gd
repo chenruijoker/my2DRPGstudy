@@ -1,7 +1,7 @@
 class_name Plant extends Node2D
 
 
-func TakeDamage(_damage: int) -> void:
+func TakeDamage(hurt_box: HurtBox) -> void:
 	queue_free()
 
 

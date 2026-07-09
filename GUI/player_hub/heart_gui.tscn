@@ -7,6 +7,9 @@
 custom_minimum_size = Vector2(9, 9)
 layout_mode = 3
 anchors_preset = 0
+offset_right = 9.0
+offset_bottom = 9.0
+mouse_filter = 2
 script = ExtResource("1_p3q1l")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1515560274]

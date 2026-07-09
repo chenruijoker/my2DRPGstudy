@@ -28,7 +28,7 @@ func update_heart(_idx: int, _hp: int) -> void:
 
 
 func update_max_heart(_max_hp: int) -> void:
-	var _heart_cout: int = roundi(_max_hp / 2)
+	var _heart_cout: int = roundi(_max_hp * 0.5)
 	for i in hearts.size():
 		hearts[i].visible = true if i < _heart_cout else false
 

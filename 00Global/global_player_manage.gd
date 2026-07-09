@@ -19,15 +19,26 @@ func add_player_instance() -> void:
 
 # 其实完全可以用maker2D 节点
 func set_player_position(_new_position: Vector2) -> void:
+	prints("更换人物位置：", _new_position)
 	player.global_position = _new_position
 	pass
 
 
+func set_health(hp: int, max_hp: int) -> void:
+	player.hp = hp
+	player.max_hp = max_hp
+	player.update_hp(0)
+
+
 func set_as_parent(_p: Node2D) -> void:
+	if is_instance_valid(player):
+		return
 	if player.get_parent():
 		player.get_parent().remove_child(player)
 	_p.add_child(player)
 
 
 func unparent_player(_p: Node2D) -> void:
+	if is_instance_valid(player):
+		return
 	_p.remove_child(player)

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://c285wuumtiv3h" path="res://GUI/player_hub/player_hub.gd" id="1_iy6n5"]
 
 [node name="PlayHub" type="CanvasLayer" unique_id=691847364]
+layer = 2
 script = ExtResource("1_iy6n5")
 
 [node name="Control" type="Control" parent="." unique_id=208879098]
@@ -14,6 +15,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="HFlowContainer" type="HFlowContainer" parent="." unique_id=901541137]
 offset_left = 27.0
