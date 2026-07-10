@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dbjh43syf5ppr" path="res://GUI/pause_menu/pause_menu.gd" id="1_4w82k"]
 [ext_resource type="Texture2D" uid="uid://drn70mon12gn7" path="res://Items/sprites/items.png" id="2_yiq8o"]
+[ext_resource type="Script" uid="uid://brs4e17h46fai" path="res://GUI/pause_menu/inventoty/script/inventory_ui.gd" id="3_36pfd"]
 [ext_resource type="PackedScene" uid="uid://djpux8hef3w7s" path="res://GUI/pause_menu/inventoty/inventory_slot.tscn" id="3_rsqrg"]
+[ext_resource type="Resource" uid="uid://cqtpxetdi2487" path="res://GUI/pause_menu/inventoty/player_inventory.tres" id="4_ewgu5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rsqrg"]
 atlas = ExtResource("2_yiq8o")
@@ -23,7 +25,16 @@ texture_margin_bottom = 14.0
 process_mode = 3
 script = ExtResource("1_4w82k")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=40069431]
+[node name="Control" type="Control" parent="." unique_id=2053887320]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=40069431]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -31,66 +42,94 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.14117648, 0.14117648, 0.14117648, 0.8862745)
 
-[node name="VBoxContainer" type="HBoxContainer" parent="." unique_id=450830946]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = -60.0
-offset_right = 127.0
-offset_bottom = -29.0
-grow_vertical = 0
-mouse_filter = 2
-
-[node name="Button_Save" type="Button" parent="VBoxContainer" unique_id=1127561561]
-custom_minimum_size = Vector2(75, 0)
-layout_mode = 2
-text = "SAVE"
-
-[node name="Button_Load" type="Button" parent="VBoxContainer" unique_id=244666143]
-custom_minimum_size = Vector2(75, 0)
-layout_mode = 2
-text = "LOAD"
-
-[node name="Label" type="Label" parent="." unique_id=1320688793]
+[node name="Label" type="Label" parent="Control" unique_id=1320688793]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -217.0
-offset_top = -120.0
-offset_right = -160.0
-offset_bottom = -97.0
+offset_left = -210.0
+offset_top = -115.0
+offset_right = -153.0
+offset_bottom = -92.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "[pause]"
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1486483453]
-offset_left = 272.0
-offset_top = 6.0
-offset_right = 468.0
-offset_bottom = 94.0
+[node name="ItemDescription" type="Label" parent="Control" unique_id=1532956198]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 37.0
+offset_top = -14.0
+offset_right = 222.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 8
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="HBoxContainer" parent="Control" unique_id=450830946]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 27.0
+offset_top = -63.0
+offset_right = 181.0
+offset_bottom = -32.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Button_Save" type="Button" parent="Control/VBoxContainer" unique_id=1127561561]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+text = "SAVE"
+
+[node name="Button_Load" type="Button" parent="Control/VBoxContainer" unique_id=244666143]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+text = "LOAD"
+
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=1486483453]
+layout_mode = 0
+offset_left = 269.0
+offset_top = 21.0
+offset_right = 465.0
+offset_bottom = 109.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_4w82k")
 
-[node name="GridContainer" type="GridContainer" parent="PanelContainer" unique_id=1672679797]
+[node name="GridContainer" type="GridContainer" parent="Control/PanelContainer" unique_id=1672679797]
 layout_mode = 2
 columns = 5
+script = ExtResource("3_36pfd")
+data = ExtResource("4_ewgu5")
 
-[node name="InventorySlot" parent="PanelContainer/GridContainer" unique_id=61418614 instance=ExtResource("3_rsqrg")]
+[node name="InventorySlot" parent="Control/PanelContainer/GridContainer" unique_id=61418614 instance=ExtResource("3_rsqrg")]
 layout_mode = 2
 
-[node name="InventorySlot2" parent="PanelContainer/GridContainer" unique_id=1109846231 instance=ExtResource("3_rsqrg")]
+[node name="InventorySlot2" parent="Control/PanelContainer/GridContainer" unique_id=1109846231 instance=ExtResource("3_rsqrg")]
 layout_mode = 2
 
-[node name="InventorySlot3" parent="PanelContainer/GridContainer" unique_id=1878342232 instance=ExtResource("3_rsqrg")]
+[node name="InventorySlot3" parent="Control/PanelContainer/GridContainer" unique_id=1878342232 instance=ExtResource("3_rsqrg")]
 layout_mode = 2
 
-[node name="InventorySlot4" parent="PanelContainer/GridContainer" unique_id=1271177443 instance=ExtResource("3_rsqrg")]
+[node name="InventorySlot4" parent="Control/PanelContainer/GridContainer" unique_id=1271177443 instance=ExtResource("3_rsqrg")]
 layout_mode = 2
 
-[node name="InventorySlot5" parent="PanelContainer/GridContainer" unique_id=1312073690 instance=ExtResource("3_rsqrg")]
+[node name="InventorySlot5" parent="Control/PanelContainer/GridContainer" unique_id=1312073690 instance=ExtResource("3_rsqrg")]
 layout_mode = 2
 
-[node name="InventorySlot6" parent="PanelContainer/GridContainer" unique_id=976522900 instance=ExtResource("3_rsqrg")]
+[node name="InventorySlot6" parent="Control/PanelContainer/GridContainer" unique_id=976522900 instance=ExtResource("3_rsqrg")]
 layout_mode = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=741989840]
+max_polyphony = 4
+
+[connection signal="hidden" from="." to="Control/PanelContainer/GridContainer" method="clear_inventory"]
+[connection signal="shown" from="." to="Control/PanelContainer/GridContainer" method="update_inventory"]

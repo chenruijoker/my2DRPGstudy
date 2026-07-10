@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c6ym5gdpdb32t"]
+
+[ext_resource type="Script" uid="uid://dran2ujf1e16t" path="res://Items/item_pickup/item_pickup.gd" id="1_pjtoe"]
+[ext_resource type="AudioStream" uid="uid://dnnf2hqtly4lq" path="res://Items/item_pickup/item_pickup.wav" id="2_c8lbn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pjtoe"]
+
+[node name="ItemPickup" type="Node2D" unique_id=126274750]
+script = ExtResource("1_pjtoe")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=480335454]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=256337580]
+shape = SubResource("CircleShape2D_pjtoe")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=833725335]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1121773707]
+stream = ExtResource("2_c8lbn")

@@ -5,6 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://dae36tud53g7e" path="res://Props/Plants/plant.tscn" id="3_m8u5f"]
 [ext_resource type="PackedScene" uid="uid://bbvwgc1np068x" path="res://Enemies/Slime/slime.tscn" id="4_is3ju"]
 [ext_resource type="PackedScene" uid="uid://bog0j1r5y56kg" path="res://Levels/player_spawn.tscn" id="4_o00ia"]
+[ext_resource type="PackedScene" uid="uid://c6ym5gdpdb32t" path="res://Items/item_pickup/item_pickup.tscn" id="6_4bqqs"]
+[ext_resource type="Resource" uid="uid://jxpqlon4yxnt" path="res://Items/gem.tres" id="7_pi42a"]
+[ext_resource type="Resource" uid="uid://dcyxoldji8f5m" path="res://Items/stone.tres" id="7_ynsuh"]
+[ext_resource type="Resource" uid="uid://ctq2j1o27gx6x" path="res://Items/posion.tres" id="9_h1jm5"]
+[ext_resource type="Resource" uid="uid://dxmte30lq7l8f" path="res://Items/apple.tres" id="10_h1jm5"]
 
 [node name="playground" type="Node2D" unique_id=476049024]
 y_sort_enabled = true
@@ -36,3 +41,27 @@ position = Vector2(82, 167)
 
 [node name="PlayerSpawn" parent="." unique_id=2043894120 instance=ExtResource("4_o00ia")]
 position = Vector2(196, 130)
+
+[node name="ItemPickup" parent="." unique_id=126274750 instance=ExtResource("6_4bqqs")]
+position = Vector2(194, 264)
+item_data = ExtResource("7_pi42a")
+
+[node name="ItemPickup4" parent="." unique_id=1020474778 instance=ExtResource("6_4bqqs")]
+position = Vector2(236, 229)
+item_data = ExtResource("7_pi42a")
+
+[node name="ItemPickup2" parent="." unique_id=1967661393 instance=ExtResource("6_4bqqs")]
+position = Vector2(137, 256)
+item_data = ExtResource("7_ynsuh")
+
+[node name="ItemPickup3" parent="." unique_id=919171224 instance=ExtResource("6_4bqqs")]
+position = Vector2(190, 227)
+item_data = ExtResource("9_h1jm5")
+
+[node name="ItemPickup5" parent="." unique_id=802628885 instance=ExtResource("6_4bqqs")]
+position = Vector2(150, 226)
+item_data = ExtResource("9_h1jm5")
+
+[node name="ItemPickup6" parent="." unique_id=925006769 instance=ExtResource("6_4bqqs")]
+position = Vector2(232, 185)
+item_data = ExtResource("10_h1jm5")

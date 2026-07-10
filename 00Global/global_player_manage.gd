@@ -1,6 +1,9 @@
 extends Node
 
 const PLAYER = preload("uid://bx3ye3mc5h84j")
+
+const INVENTORY_DATA: InventoryData = preload("res://GUI/pause_menu/inventoty/player_inventory.tres")
+
 var player: Player
 var player_spawned: bool = false
 

@@ -1,6 +1,12 @@
 extends CanvasLayer
-@onready var button_save: Button = $VBoxContainer/Button_Save
-@onready var button_load: Button = $VBoxContainer/Button_Load
+
+signal shown
+signal hidden
+
+@onready var button_save: Button = $Control/VBoxContainer/Button_Save
+@onready var button_load: Button = $Control/VBoxContainer/Button_Load
+@onready var item_description: Label = $Control/ItemDescription
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 
 var is_pause: bool = false
 
@@ -24,13 +30,14 @@ func show_pause_menu() -> void:
 	get_tree().paused = true
 	is_pause = true
 	visible = true
-	button_save.grab_focus()
+	shown.emit()
 
 
 func hide_pause_menu() -> void:
 	get_tree().paused = false
 	is_pause = false
 	visible = false
+	hidden.emit()
 
 
 func _on_save_pressed() -> void:
@@ -45,3 +52,12 @@ func _on_load_pressed() -> void:
 		return
 	SaveManage.load_game()
 	hide_pause_menu()
+
+
+func update_item_desc(desc: String) -> void:
+	item_description.text = desc
+
+
+func play_audio(audio: AudioStream) -> void:
+	audio_stream_player.stream = audio
+	audio_stream_player.play()
