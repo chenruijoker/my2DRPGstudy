@@ -10,8 +10,10 @@
 [ext_resource type="Resource" uid="uid://dcyxoldji8f5m" path="res://Items/stone.tres" id="7_ynsuh"]
 [ext_resource type="Resource" uid="uid://ctq2j1o27gx6x" path="res://Items/posion.tres" id="9_h1jm5"]
 [ext_resource type="Resource" uid="uid://dxmte30lq7l8f" path="res://Items/apple.tres" id="10_h1jm5"]
+[ext_resource type="PackedScene" uid="uid://dhy785n7wedwt" path="res://Interacbles/TreasureChest/treasure_chest.tscn" id="11_pio1y"]
 
 [node name="playground" type="Node2D" unique_id=476049024]
+z_index = -1
 y_sort_enabled = true
 script = ExtResource("1_o00ia")
 
@@ -43,25 +45,30 @@ position = Vector2(82, 167)
 position = Vector2(196, 130)
 
 [node name="ItemPickup" parent="." unique_id=126274750 instance=ExtResource("6_4bqqs")]
-position = Vector2(194, 264)
+position = Vector2(-2, 144)
 item_data = ExtResource("7_pi42a")
 
 [node name="ItemPickup4" parent="." unique_id=1020474778 instance=ExtResource("6_4bqqs")]
-position = Vector2(236, 229)
+position = Vector2(337.94208, 234.03696)
 item_data = ExtResource("7_pi42a")
 
 [node name="ItemPickup2" parent="." unique_id=1967661393 instance=ExtResource("6_4bqqs")]
-position = Vector2(137, 256)
+position = Vector2(2, 178)
 item_data = ExtResource("7_ynsuh")
 
 [node name="ItemPickup3" parent="." unique_id=919171224 instance=ExtResource("6_4bqqs")]
-position = Vector2(190, 227)
+position = Vector2(308.92072, 237.02557)
 item_data = ExtResource("9_h1jm5")
 
 [node name="ItemPickup5" parent="." unique_id=802628885 instance=ExtResource("6_4bqqs")]
-position = Vector2(150, 226)
+position = Vector2(89, 120)
 item_data = ExtResource("9_h1jm5")
 
 [node name="ItemPickup6" parent="." unique_id=925006769 instance=ExtResource("6_4bqqs")]
-position = Vector2(232, 185)
+position = Vector2(81, 10.942074)
 item_data = ExtResource("10_h1jm5")
+
+[node name="TreasureChest" parent="." unique_id=748863428 instance=ExtResource("11_pio1y")]
+position = Vector2(233, 245)
+item_data = ExtResource("7_pi42a")
+quantity = 2

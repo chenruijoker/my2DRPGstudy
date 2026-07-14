@@ -1,6 +1,5 @@
 @tool
-class_name ItemPickUp extends Node2D
-
+class_name ItemPickUp extends CharacterBody2D
 @export var item_data: ItemData:
 	set = set_item_data
 
@@ -15,6 +14,14 @@ func _ready() -> void:
 	#当前脚本运行在编辑器编辑界面（还没点运行游戏）
 	if Engine.is_editor_hint():
 		return
+
+
+func _physics_process(delta: float) -> void:
+	var collision_info = move_and_collide(delta * velocity)
+	if collision_info:
+		# 获得相反的速度动量
+		velocity = velocity.bounce(collision_info.get_normal())
+	velocity -= velocity * delta * 4
 
 
 func item_pickup() -> void:

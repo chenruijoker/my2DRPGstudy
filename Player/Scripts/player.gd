@@ -1,6 +1,6 @@
 class_name Player extends CharacterBody2D
 
-#signal DirectionChanged(new_direction: Vector2)
+signal DirectionChanged(new_direction: Vector2)
 signal player_damage(hurt_box: HurtBox)
 
 const DIR_4 = [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]
@@ -43,7 +43,8 @@ func SetDirection() -> bool:
 	if new_dir == cardinal_direction:
 		return false
 	cardinal_direction = new_dir
-	#DirectionChanged.emit(new_dir)
+	# 控制交互的格子方向
+	DirectionChanged.emit(new_dir)
 	sprite_2d.scale.x = -1 if cardinal_direction == Vector2.LEFT else 1
 	return true
 
@@ -60,7 +61,6 @@ func take_damage(hurt_box: HurtBox) -> void:
 	player_damage.emit(hurt_box)
 	if hp < 1:
 		update_hp(99)
-
 	pass
 
 

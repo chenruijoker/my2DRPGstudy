@@ -530,6 +530,8 @@ _data = {
 &"walk_up": SubResource("Animation_vtle1")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dkpta"]
+
 [sub_resource type="Animation" id="Animation_n471f"]
 length = 0.001
 tracks/0/type = "value"
@@ -670,6 +672,16 @@ max_polyphony = 6
 
 [node name="Interactions" type="Node2D" parent="." unique_id=869184235]
 script = ExtResource("10_apopc")
+
+[node name="Area2D" type="Area2D" parent="Interactions" unique_id=1961052285]
+position = Vector2(0, 6)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Area2D" unique_id=197281381]
+shape = SubResource("RectangleShape2D_dkpta")
+debug_color = Color(0.0054840683, 0.70196074, 0, 0.41960785)
 
 [node name="EffectAnimation" type="AnimationPlayer" parent="." unique_id=1078333845]
 libraries/ = SubResource("AnimationLibrary_hshwv")

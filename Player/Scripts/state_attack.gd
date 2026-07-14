@@ -16,13 +16,13 @@ func Enter() -> void:
 	player.UpdateAnimation("attack")
 	attack_animation.play("attack_" + player.AnimationDirection())
 	animation_player.animation_finished.connect(EndAttack)
-
 	audio.stream = attack_sound
 	audio.pitch_scale = randf_range(0.9, 1.1)  # 调整攻击音高
 	audio.play()
 	attacking = true
 	await get_tree().create_timer(0.075).timeout
-	hurt_box.monitoring = true
+	if attacking == true:
+		hurt_box.monitoring = true
 	pass
 
 

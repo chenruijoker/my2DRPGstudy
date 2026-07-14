@@ -1,5 +1,7 @@
 extends Node
 
+signal interact_pressed
+
 const PLAYER = preload("uid://bx3ye3mc5h84j")
 
 const INVENTORY_DATA: InventoryData = preload("res://GUI/pause_menu/inventoty/player_inventory.tres")

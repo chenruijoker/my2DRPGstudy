@@ -10,30 +10,19 @@ var current_save: Dictionary = {scene_path = "", player = {hp = 1, max_hp = 1, p
 
 func save_game() -> void:
 	print("save_game")
-	#save_A()
-	save_B()
+	save_A()
+	#save_B()
 	pass
 
 
 func load_game() -> void:
 	print("load_game")
-	#load_A()
-	load_B()
+	load_A()
+	#load_B()
 	pass
 
 
 func save_B() -> void:
-	# 在桌面写一句话
-	var desktop = OS.get_system_dir(OS.SYSTEM_DIR_DESKTOP)
-	var file_path = desktop + "/测试文本.txt"
-	var file = FileAccess.open(file_path, FileAccess.WRITE)
-	if file:
-		# 写入一句话
-		file.store_string("这里是你要写的一句话")
-		file.close()
-		print("文件已生成在桌面")
-	else:
-		print("创建文件失败")
 	print("===save===")
 	var data = MyData.new()
 	var p: Player = GlobalPlayerManage.player
@@ -63,6 +52,7 @@ func load_B() -> void:
 func save_A() -> void:
 	update_player_data()
 	update_scene_path()
+	update_item_data()
 	var file := FileAccess.open(SAVE_PATH + "save.sav", FileAccess.WRITE)
 	var save_json = JSON.stringify(current_save)
 	file.store_line(save_json)
@@ -79,6 +69,7 @@ func load_A() -> void:
 	await GlobalLevelManage.LevelLoadStart
 	GlobalPlayerManage.set_player_position(Vector2(current_save.player.pos_x, current_save.player.pos_y))
 	GlobalPlayerManage.set_health(current_save.player.hp, current_save.player.max_hp)
+	GlobalPlayerManage.INVENTORY_DATA.parse_save_data(current_save.items)
 	await GlobalLevelManage.LevelLoaded
 	game_loaded.emit()
 
@@ -97,3 +88,7 @@ func update_scene_path() -> void:
 		if c is Level:
 			p = c.scene_file_path
 	current_save.scene_path = p
+
+
+func update_item_data() -> void:
+	current_save.items = GlobalPlayerManage.INVENTORY_DATA.get_save_data()
