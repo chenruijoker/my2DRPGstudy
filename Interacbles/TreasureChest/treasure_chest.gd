@@ -11,6 +11,7 @@ var is_open: bool = false
 @onready var sprite_2d: Sprite2D = $ItemSprite
 @onready var interact_area: Area2D = $Area2D
 @onready var label: Label = $ItemSprite/Label
+@onready var is_open_data: PersistentDataHandler = $IsOpen
 
 
 func _ready() -> void:
@@ -20,12 +21,22 @@ func _ready() -> void:
 		return
 	interact_area.area_entered.connect(_on_area_enterd)
 	interact_area.area_exited.connect(_on_area_exited)
+	is_open_data.data_loaded.connect(set_chest_state)
+
+
+func set_chest_state(value) -> void:
+	is_open = is_open_data.value
+	if is_open:
+		animation_player.play("opened")
+	else:
+		animation_player.play("close")
 
 
 func player_interact() -> void:
 	if is_open:
 		return
 	is_open = true
+	is_open_data.set_value()
 	animation_player.play("open_chest")
 	if item_data and quantity > 0:
 		GlobalPlayerManage.INVENTORY_DATA.add_item(item_data, quantity)

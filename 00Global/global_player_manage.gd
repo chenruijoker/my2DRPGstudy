@@ -24,7 +24,6 @@ func add_player_instance() -> void:
 
 # 其实完全可以用maker2D 节点
 func set_player_position(_new_position: Vector2) -> void:
-	prints("更换人物位置：", _new_position)
 	player.global_position = _new_position
 	pass
 

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dxhl56ul41xkb" path="res://Interacbles/TreasureChest/treasure-chest.png" id="2_rtbr1"]
 [ext_resource type="Texture2D" uid="uid://drn70mon12gn7" path="res://Items/sprites/items.png" id="3_owiw4"]
 [ext_resource type="AudioStream" uid="uid://fkrjy6a18m6f" path="res://Interacbles/TreasureChest/treasure-open.wav" id="4_fi7bx"]
+[ext_resource type="PackedScene" uid="uid://dxbwpolumvlm2" path="res://GeneralNodes/persistant_data_handler/persistent_data_handler.tscn" id="5_tjl1i"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rtbr1"]
 atlas = ExtResource("3_owiw4")
@@ -196,6 +197,7 @@ size = Vector2(30, 12)
 size = Vector2(36, 16)
 
 [node name="TreasureChest" type="Node2D" unique_id=748863428]
+process_mode = 3
 script = ExtResource("1_gysjf")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1966431241]
@@ -217,7 +219,6 @@ theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 10
-text = "x 99"
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
@@ -244,3 +245,5 @@ monitorable = false
 position = Vector2(0, 6)
 shape = SubResource("RectangleShape2D_fi7bx")
 debug_color = Color(0.6964767, 0.70196074, 0, 0.41960785)
+
+[node name="IsOpen" parent="." unique_id=1556446925 instance=ExtResource("5_tjl1i")]

@@ -35,7 +35,6 @@ func _ready() -> void:
 func get_offset() -> Vector2:
 	var offset: Vector2 = Vector2.ZERO
 	var player_pos = GlobalPlayerManage.player.global_position
-	print(side, SIDE.LEFT, SIDE.RIGHT)
 	if side == SIDE.LEFT || side == SIDE.RIGHT:
 		offset.x = 16
 		offset.y = player_pos.y - global_position.y
@@ -57,11 +56,8 @@ func _player_enterd(_p: Node2D) -> void:
 
 # 这些不要用在自己的项目，写的很差
 func _place_player() -> void:
-	print("_place_player")
 	if name != GlobalLevelManage.target_transition:
 		return
-	prints("修正位置：", name, GlobalLevelManage.target_transition)
-	print(global_position + GlobalLevelManage.position_offset)
 	GlobalPlayerManage.set_player_position(global_position + GlobalLevelManage.position_offset)
 
 

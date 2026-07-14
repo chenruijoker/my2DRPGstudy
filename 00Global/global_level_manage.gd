@@ -11,7 +11,6 @@ var position_offset: Vector2
 func _ready() -> void:
 	await get_tree().get_frame()
 	LevelLoaded.emit()
-	print("发出loaded")
 
 
 func ChangeTilemapBounds(bounds: Array[Vector2]) -> void:
@@ -34,4 +33,3 @@ func LoadNewLevel(_level_path: String, _target_transition: String, _position_off
 	get_tree().paused = false
 	await get_tree().process_frame
 	LevelLoaded.emit()
-	print("发出loaded")

@@ -33,7 +33,6 @@ func save_B() -> void:
 		if c is Level:
 			data.scene_path = c.scene_file_path
 	# 可以选择 tres 的后缀
-	prints(data.hp, data.max_hp)
 	ResourceSaver.save(data, SAVE_PATH + "mydata.res")
 
 
@@ -92,3 +91,14 @@ func update_scene_path() -> void:
 
 func update_item_data() -> void:
 	current_save.items = GlobalPlayerManage.INVENTORY_DATA.get_save_data()
+
+
+# 其实这个就和判断NPC或者Boss死亡一个道理
+func add_persistent_value(val: String) -> void:
+	if check_persistent_value(val) == false:
+		current_save.persistence.append(val)
+
+
+func check_persistent_value(val: String) -> bool:
+	var p = current_save.persistence as Array
+	return p.has(val)
