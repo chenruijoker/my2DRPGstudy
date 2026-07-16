@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bufkkqo2ldqpf"
-path="res://.godot/imported/俯视图风格.jpg-092eebfcd53aecebfbace45367950d76.ctex"
+uid="uid://c2fa55yxw6ila"
+path="res://.godot/imported/goblin.png-677b2e1d480f99d1237d0aa04e1be031.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://00Global/俯视图风格.jpg"
-dest_files=["res://.godot/imported/俯视图风格.jpg-092eebfcd53aecebfbace45367950d76.ctex"]
+source_file="res://Enemies/goblin/goblin.png"
+dest_files=["res://.godot/imported/goblin.png-677b2e1d480f99d1237d0aa04e1be031.ctex"]
 
 [params]
 

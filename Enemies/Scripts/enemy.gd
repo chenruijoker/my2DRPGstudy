@@ -1,6 +1,8 @@
 class_name Enemy extends CharacterBody2D
 
-#signal enemyDirectionChanged(new_dir: Vector2)
+#哥布林追逐的代码真的写的不好
+
+signal direction_changed(new_dir: Vector2)
 signal enemy_damaged(hurt_box: HurtBox)
 signal enemy_destroy(hurt_box: HurtBox)
 
@@ -42,6 +44,7 @@ func set_direction(new_direction: Vector2) -> bool:
 	if new_dir == basic_direction:
 		return false
 	basic_direction = new_dir
+	direction_changed.emit()
 	sprite_2d.scale.x = -1 if basic_direction == Vector2.LEFT else 1
 	return true
 

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cmnyosyd41epd"]
+
+[ext_resource type="Script" uid="uid://116prv7w07uu" path="res://Enemies/vision_area.gd" id="1_gvod7"]
+
+[node name="VisionArea" type="Area2D" unique_id=26465969]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_gvod7")
