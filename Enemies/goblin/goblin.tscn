@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dd7pbpq1j7f70"]
+
+[node name="Goblin" type="CharacterBody2D" unique_id=2083493322]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1522339804]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1044489479]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=394777669]

@@ -22,9 +22,10 @@ func _ready() -> void:
 	interact_area.area_entered.connect(_on_area_enterd)
 	interact_area.area_exited.connect(_on_area_exited)
 	is_open_data.data_loaded.connect(set_chest_state)
+	set_chest_state()
 
 
-func set_chest_state(value) -> void:
+func set_chest_state() -> void:
 	is_open = is_open_data.value
 	if is_open:
 		animation_player.play("opened")

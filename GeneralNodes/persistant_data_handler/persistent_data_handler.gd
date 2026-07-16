@@ -5,7 +5,7 @@ var value: bool = false
 
 
 func _ready() -> void:
-	print(_get_name())
+	get_value()
 
 
 func set_value() -> void:
@@ -14,6 +14,7 @@ func set_value() -> void:
 
 func get_value() -> void:
 	value = SaveManage.check_persistent_value(_get_name())
+	# 这个其实是一种兜底做法
 	data_loaded.emit()
 
 

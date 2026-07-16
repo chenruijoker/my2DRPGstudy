@@ -11,7 +11,7 @@ y_sort_enabled = true
 script = ExtResource("1_22ele")
 
 [node name="PlayerSpawn" parent="." unique_id=2043894120 instance=ExtResource("2_chooo")]
-position = Vector2(32, 170)
+position = Vector2(209, 239)
 
 [node name="Grass" parent="." unique_id=2000188349 instance=ExtResource("1_vbl6q")]
 y_sort_enabled = true
