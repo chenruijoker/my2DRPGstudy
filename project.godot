@@ -28,6 +28,8 @@ GlobalLevelManage="*uid://rr4hmhrf4axo"
 GlobalPlayerManage="*uid://cahygb031i3lk"
 SceneTransition="*uid://348scek2uuli"
 SaveManage="*uid://2y8oxldo6mi6"
+NewSceneManage="*uid://cqofv1dsbsike"
+NewPlayerManage="*uid://b6wn6bq8wyelh"
 
 [display]
 
